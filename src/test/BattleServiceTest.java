@@ -67,9 +67,6 @@ public class BattleServiceTest {
         int hpAfterHeal = mageDefender.getHp();
 
         assertTrue(hpAfterHeal > hpBeforeHeal);
-
-
-
     }
 
     @Test
@@ -98,7 +95,4 @@ public class BattleServiceTest {
 
         assertEquals(0, defender.getHp());
     }
-
-
-
 }

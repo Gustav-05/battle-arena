@@ -1,1 +1,25 @@
 
+Spelarens karaktär: Gandalf
+Datorns karaktär: Aragorn
+Vinnare: Aragorn
+-----------------------
+Spelarens karaktär: Legolas
+Datorns karaktär: Aragorn
+Vinnare: Legolas
+-----------------------
+Spelarens karaktär: Legolas
+Datorns karaktär: Aragorn
+Vinnare: Legolas
+-----------------------
+Spelarens karaktär: Legolas
+Datorns karaktär: Aragorn
+Vinnare: Legolas
+-----------------------
+Spelarens karaktär: Legolas
+Datorns karaktär: Gandalf
+Vinnare: Legolas
+-----------------------
+Spelarens karaktär: Aragorn
+Datorns karaktär: Gandalf
+Vinnare: Gandalf
+-----------------------
