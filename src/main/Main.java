@@ -11,34 +11,55 @@ public class Main {
         MenuService menuService = new MenuService();
         BattleService battleService = new BattleService();
         Client client = new Client();
+        MatchHistory historyService = new MatchHistory();
 
         while (true) {
             menuService.menu();
-            menuService.showCharacters();
-            Character player = menuService.showChosenCharacter();
-            Character computer = menuService.getRandomCharacter();
-            String computerName = computer.getName();
-            menuService.showRandomCharacter(computerName);
-            String playerName = player.getName();
 
-            menuService.showStartBattle();
+            int choice = menuService.selectMenu();
 
-            while (!battleService.isGameOver(player, computer)) {
-                menuService.showCharacterChoices(playerName);
+            switch (choice) {
 
-                Action playerAction = battleService.selectAbility();
-                battleService.performAction(playerAction, player, computer);
+                case 1:
+                    menuService.showCharacters();
+                    Character player = menuService.showChosenCharacter();
+                    Character computer = menuService.getRandomCharacter();
+                    String computerName = computer.getName();
+                    menuService.showRandomCharacter(computerName);
+                    String playerName = player.getName();
+                    menuService.showStartBattle();
 
-                Action computerAction = battleService.getRandomAction();
-                battleService.performAction(computerAction, computer, player);
+                    while (!battleService.isGameOver(player, computer)) {
+                        menuService.showCharacterChoices(playerName);
+
+                        Action playerAction = battleService.selectAbility();
+                        battleService.performAction(playerAction, player, computer);
+
+                        Action computerAction = battleService.getRandomAction();
+                        battleService.performAction(computerAction, computer, player);
+
+                    }
+
+                    battleService.showGameOver(player, computer);
+
+                    Character result = battleService.winner(player, computer);
+                    client.sendMatchData(player, computer, result);
+                    break;
+
+
+                case 2:
+                    historyService.showMatchHistory();
+                    break;
+
+                case 3:
+                    menuService.showEndedGame();
+                    return;
+
+
 
 
             }
 
-            battleService.showGameOver(player, computer);
-
-            Character result = battleService.winner(player, computer);
-            client.sendMatchData(player, computer, result);
 
 
         }

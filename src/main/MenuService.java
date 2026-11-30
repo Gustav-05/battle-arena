@@ -9,7 +9,33 @@ public class MenuService {
     public void menu() {
         System.out.println("Välkommen till Battle Arena");
         System.out.println("---------------------------");
+        System.out.println("Välj mellan (1-3");
+        System.out.println("1: Starta match");
+        System.out.println("2: Visa matchhistorik");
+        System.out.println("3: Avsluta");
 
+    }
+
+    public int selectMenu() {
+        Scanner scanner = new Scanner(System.in);
+        int choice = 0;
+
+        while (choice < 1 || choice > 3) {
+            System.out.println("Välj ett alternativ (1-3)");
+
+            try {
+                choice = scanner.nextInt();
+
+                if (choice < 1 || choice > 3) {
+                    System.out.println("Ogiltigt val, försök igen");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Du måste ange en siffra");
+                scanner.nextLine();
+            }
+        }
+
+        return choice;
     }
 
     public static Character[] getCharacter() {
@@ -84,7 +110,6 @@ public class MenuService {
 
         System.out.println(name + " val möjligheter");
 
-
         int count = 0;
         for (Action action : Action.values()) {
             count += 1;
@@ -95,5 +120,9 @@ public class MenuService {
 
     public void showStartBattle() {
         System.out.println("\nBattle arena har startat");
+    }
+
+    public void showEndedGame() {
+        System.out.println("Tack för du spelade");
     }
 }
