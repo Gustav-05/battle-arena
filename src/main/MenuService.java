@@ -9,7 +9,6 @@ public class MenuService {
     public void menu() {
         System.out.println("Välkommen till Battle Arena");
         System.out.println("---------------------------");
-        System.out.println("Välj mellan (1-3");
         System.out.println("1: Starta match");
         System.out.println("2: Visa matchhistorik");
         System.out.println("3: Avsluta");
