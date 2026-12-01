@@ -22,7 +22,7 @@ public class BattleServiceTest {
     }
 
     @Test
-    void attackShouldReduceHpByCorrectDamage() {
+    void attackShouldHaveCorrectDamage() {
         int hpBeforeAttack = defender.getHp();
 
         battleService.attack(attacker, defender);
