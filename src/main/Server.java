@@ -16,8 +16,6 @@ public class Server {
 
     public static void main(String[] args) {
 
-        List<String> matchResults = new ArrayList<>();
-
         try (
                 ServerSocket serverSocket = new ServerSocket(5000)
         ) {
@@ -32,7 +30,6 @@ public class Server {
 
                 while ((data = in.readLine()) != null) {
 
-                    matchResults.add(data);
                     String[] matchData = data.split(";");
 
                     String playerCharacter = matchData[0];
